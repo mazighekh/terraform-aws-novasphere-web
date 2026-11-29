@@ -41,7 +41,7 @@ run "sg_web_sans_cidr_ni_ssh" {
 }
 
 run "refuse_environnement_inconnu" {
-  command   = plan
+  command = plan
   variables {
     environment = "staging"
   }
@@ -49,7 +49,7 @@ run "refuse_environnement_inconnu" {
 }
 
 run "refuse_une_seule_instance" {
-  command   = plan
+  command = plan
   variables {
     min_size = 1
   }
@@ -57,7 +57,7 @@ run "refuse_une_seule_instance" {
 }
 
 run "refuse_un_seul_subnet" {
-  command   = plan
+  command = plan
   variables {
     subnet_ids = ["subnet-aaaa1111"]
   }
