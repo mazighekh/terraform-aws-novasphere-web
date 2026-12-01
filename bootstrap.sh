@@ -5,5 +5,5 @@ SECRET=$(aws ssm get-parameter --region ${region} --name "/${project}/${environm
 install -d -m 0750 /etc/${project}
 if [ -n "$SECRET" ]; then umask 027; printf 'DB_PASSWORD=%s\n' "$SECRET" > /etc/${project}/app.conf; CHARGE="oui ($(printf '%s' "$SECRET" | sha256sum | cut -c1-8))"; else CHARGE="non"; fi
 unset SECRET
-echo "<h1>NovaSphere - ${environment}</h1><p>Hote : $(hostname)</p><p>Secret charge : $CHARGE</p>" > /usr/share/nginx/html/index.html
+echo "<h1>NovaSphere v2 - ${environment}</h1><p>Hote : $(hostname)</p><p>Secret charge : $CHARGE</p>" > /usr/share/nginx/html/index.html
 systemctl enable --now nginx
